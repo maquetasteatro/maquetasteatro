@@ -105,35 +105,106 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:30px 24px;color:
   <article class="card"><div class="num">03</div><h3 data-edit>Compartir</h3><p data-edit>El encuentro con el público como parte esencial de cada proyecto.</p></article>
  </div>
 </section>
+
 <section class="section" id="cartelera">
- <div class="sectionhead"><div><div class="eyebrow">ENCUENTROS EN ESCENA</div><h2 data-edit>Cartelera del mes</h2><p class="sectionintro" data-edit>Consultá las próximas funciones, actividades y encuentros de Maquetas.</p></div></div>
- <div class="calendarbox">
-  <div class="calhead"><button class="btn small ghost" id="prevMonth">←</button><h3 id="monthTitle">Diciembre 2026</h3><button class="btn small ghost" id="nextMonth">→</button></div>
-  <div class="calgrid" id="calendar"></div>
-  <div class="eventlist" id="eventlist"></div>
-<p class="editnote" id="calendarHint">Conectando con la cartelera...</p>
-
-
-  <div id="loggedIn" hidden>
-    <div class="authrow">
-      <span id="userLabel" class="authmessage"></span>
-      <button class="btn small ghost" id="logoutBtn" type="button">CERRAR SESIÓN</button>
+  <div class="sectionhead">
+    <div>
+      <div class="eyebrow">ENCUENTROS EN ESCENA</div>
+      <h2 data-edit>Cartelera del mes</h2>
+      <p class="sectionintro" data-edit>Consultá las próximas funciones, actividades y encuentros de Maquetas.</p>
     </div>
   </div>
-  <p class="authmessage" id="authMessage" aria-live="polite"></p>
-</div>
 
-
-
-      <div id="loggedIn" hidden>
-        <div class="authrow">
-          <span id="userLabel" class="authmessage"></span>
-          <button class="btn small ghost" id="logoutBtn" type="button">CERRAR SESIÓN</button>
-        </div>
-      </div>
-
-      <p class="authmessage" id="authMessage" aria-live="polite"></p>
+  <div class="calendarbox">
+    <div class="calhead">
+      <button class="btn small ghost" id="prevMonth">←</button>
+      <h3 id="monthTitle">Diciembre 2026</h3>
+      <button class="btn small ghost" id="nextMonth">→</button>
     </div>
+    <div class="calgrid" id="calendar"></div>
+    <div class="eventlist" id="eventlist"></div>
+    <p class="editnote" id="calendarHint">Conectando con la cartelera...</p>
+  </div>
+</section>
+
+<section class="section" id="medios">
+  <div class="sectionhead">
+    <div>
+      <div class="eyebrow">IMÁGENES Y REGISTROS</div>
+      <h2 data-edit>Maquetas en escena.</h2>
+      <p class="sectionintro" data-edit>Un recorrido por nuestros proyectos, ensayos y encuentros.</p>
+    </div>
+  </div>
+
+  <div class="media-grid">
+    <div class="media-tile"><span data-edit>En escena</span></div>
+    <div class="media-tile"><span data-edit>Ensayos</span></div>
+    <div class="media-tile"><span data-edit>Detrás de escena</span></div>
+    <div class="media-tile"><span data-edit>Encuentros</span></div>
+  </div>
+</section>
+
+<section class="section" id="contacto">
+  <div class="sectionhead">
+    <div>
+      <div class="eyebrow">HABLEMOS</div>
+      <h2 data-edit>Nos encontramos.</h2>
+      <p class="sectionintro" data-edit>¿Querés conocer más sobre nuestros proyectos, participar o trabajar con nosotros? Escribinos.</p>
+    </div>
+  </div>
+
+  <div class="contactgrid">
+    <div class="contactinfo">
+      <h3 data-edit>Maquetas</h3>
+      <p data-edit>Compañía de Teatro Independiente</p>
+      <p>Buenos Aires, Argentina</p>
+      <p>hola@maquetas.com.ar</p>
+    </div>
+
+    <form class="form" id="contactForm">
+      <label>NOMBRE
+        <input type="text" placeholder="Tu nombre" required>
+      </label>
+      <label>EMAIL
+        <input type="email" placeholder="Tu email" required>
+      </label>
+      <label>MENSAJE
+        <textarea placeholder="Contanos..." required></textarea>
+      </label>
+      <button class="btn" type="submit">ENVIAR MENSAJE ↗</button>
+    </form>
+  </div>
+</section>
+
+<section class="section" id="equipo">
+  <div class="sectionhead">
+    <div>
+      <div class="eyebrow">ACCESO PRIVADO</div>
+      <h2>Equipo Maquetas.</h2>
+      <p class="sectionintro">Espacio de administración de la cartelera.</p>
+    </div>
+  </div>
+
+  <div class="calendarbox">
+    <div id="loggedOut" class="authpanel">
+      <h4>Ingreso al equipo</h4>
+      <form id="loginForm">
+        <div class="authrow">
+          <input id="loginEmail" type="email" placeholder="Email" required>
+          <input id="loginPassword" type="password" placeholder="Contraseña" required>
+          <button class="btn" type="submit">INGRESAR</button>
+        </div>
+      </form>
+    </div>
+
+    <div id="loggedIn" hidden>
+      <div class="authrow">
+        <span id="userLabel" class="authmessage"></span>
+        <button class="btn small ghost" id="logoutBtn" type="button">CERRAR SESIÓN</button>
+      </div>
+    </div>
+
+    <p class="authmessage" id="authMessage" aria-live="polite"></p>
 
     <div id="editorTools" class="calendar-tools" hidden>
       <p class="sectionintro">Administración de actividades y funciones.</p>
@@ -730,7 +801,7 @@ document.getElementById('resetBtn').onclick = () => {
     });
   }
 };
-
+ 
 loadEdits();
 renderCalendar();
 refreshAuthState();

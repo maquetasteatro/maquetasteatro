@@ -23,6 +23,27 @@ main{max-width:1180px;margin:auto;padding:0 24px}.hero{min-height:610px;display:
 .contactgrid{display:grid;grid-template-columns:.8fr 1.2fr;gap:30px}.contactinfo{background:var(--panel);padding:28px;border:1px solid var(--line)}.contactinfo h3{font:normal 28px Georgia}.contactinfo p{color:#c1b5ba;font-size:14px}.form{display:grid;gap:12px}.form label{font-size:10px;letter-spacing:.13em;color:#d69aae}.form input,.form textarea{width:100%;background:#1a1217;border:1px solid #503441;padding:13px;color:white;outline:none}.form input:focus,.form textarea:focus{border-color:#bd5474}.form textarea{min-height:130px;resize:vertical}
 footer{border-top:1px solid var(--line);margin-top:40px;padding:30px 24px;color:#9c8e95}.footerinner{max-width:1180px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}.footerbrand{display:flex;align-items:center;gap:12px}.footerbrand img{width:35px}
 [contenteditable="true"]{outline:1px dashed #db6d91;outline-offset:3px;border-radius:2px}.editnote{font-size:11px;color:#e4a8bc}
+ /* Administración del calendario */
+.calendar-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:18px 0}
+.authpanel,.eventform{background:#21151b;border:1px solid #49303a;padding:18px;margin-top:18px}
+.authpanel h4,.eventform h4{font:normal 21px Georgia;margin:0 0 12px}
+.authrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.authpanel input,.eventform input,.eventform textarea,.eventform select{
+  background:#171015;border:1px solid #503441;color:white;padding:11px;width:100%;min-width:0
+}
+.authpanel input{max-width:260px}
+.eventform{display:grid;gap:12px}
+.eventform label{display:grid;gap:5px;color:#d69aae;font-size:10px;letter-spacing:.12em}
+.eventform .formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.authmessage{font-size:12px;color:#d9a9ba;margin:10px 0 0}
+.eventactions{display:flex;gap:7px;flex-wrap:wrap}
+.eventactions button{font-size:10px}
+.eventaction{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.eventform[hidden],.authpanel [hidden]{display:none!important}
+@media(max-width:760px){
+  .eventform .formgrid{grid-template-columns:1fr}
+  .authpanel input{max-width:none;flex:1 1 100%}
+}
 @media(max-width:760px){.navwrap{align-items:flex-start;flex-direction:column}.navwrap nav{width:100%;justify-content:space-between}.hero{grid-template-columns:1fr;padding:48px 0;gap:28px}.heroart{min-height:290px}.cards{grid-template-columns:1fr}.feature,.contactgrid{grid-template-columns:1fr}.media-grid{grid-template-columns:1fr 1fr;grid-template-rows:170px 170px 170px}.media-tile:first-child{grid-row:auto;grid-column:span 2}.section{padding:48px 0}.day{min-height:48px;padding:5px;font-size:12px}.event{grid-template-columns:48px 1fr}.event .eventaction{grid-column:2}.sectionhead{align-items:flex-start;flex-direction:column}}
 @media(prefers-reduced-motion:no-preference){.heroart img{animation:float 6s ease-in-out infinite}@keyframes float{50%{transform:translateY(-8px)}}}
 </style>
@@ -60,7 +81,61 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:30px 24px;color:
   <div class="calhead"><button class="btn small ghost" id="prevMonth">←</button><h3 id="monthTitle">Diciembre 2026</h3><button class="btn small ghost" id="nextMonth">→</button></div>
   <div class="calgrid" id="calendar"></div>
   <div class="eventlist" id="eventlist"></div>
-  <p class="editnote" id="calendarHint">Agenda de ejemplo: editá los espectáculos desde el modo edición.</p>
+<p class="editnote" id="calendarHint">Conectando con la cartelera...</p>
+
+<div class="authpanel">
+  <h4>Acceso del equipo</h4>
+  <div id="loggedOut">
+    <form id="loginForm" class="authrow">
+      <input id="loginEmail" type="email" placeholder="Email" autocomplete="username" required>
+      <input id="loginPassword" type="password" placeholder="Contraseña" autocomplete="current-password" required>
+      <button class="btn small" type="submit">INICIAR SESIÓN</button>
+    </form>
+  </div>
+  <div id="loggedIn" hidden>
+    <div class="authrow">
+      <span id="userLabel" class="authmessage"></span>
+      <button class="btn small ghost" id="logoutBtn" type="button">CERRAR SESIÓN</button>
+    </div>
+  </div>
+  <p class="authmessage" id="authMessage" aria-live="polite"></p>
+</div>
+
+<div id="editorTools" class="calendar-tools" hidden>
+  <button class="btn" id="addEventBtn" type="button">+ AGREGAR EVENTO</button>
+</div>
+
+<form id="eventForm" class="eventform" hidden>
+  <h4 id="eventFormTitle">Nuevo evento</h4>
+  <label>TÍTULO
+    <input id="eventTitle" maxlength="150" required>
+  </label>
+  <div class="formgrid">
+    <label>FECHA
+      <input id="eventDate" type="date" required>
+    </label>
+    <label>HORARIO
+      <input id="eventTime" type="text" placeholder="20:30">
+    </label>
+    <label>CATEGORÍA
+      <input id="eventCategory" type="text" placeholder="TEATRO">
+    </label>
+    <label>LUGAR
+      <input id="eventVenue" type="text" placeholder="Sala / espacio">
+    </label>
+  </div>
+  <label>DESCRIPCIÓN
+    <textarea id="eventDescription" rows="3" placeholder="Información sobre la actividad..."></textarea>
+  </label>
+  <label>IMAGEN (URL, OPCIONAL)
+    <input id="eventImage" type="url" placeholder="https://...">
+  </label>
+  <div class="authrow">
+    <button class="btn small" type="submit">GUARDAR EVENTO</button>
+    <button class="btn small ghost" id="cancelEventBtn" type="button">CANCELAR</button>
+  </div>
+  <p class="authmessage" id="eventFormMessage" aria-live="polite"></p>
+</form>>Agenda de ejemplo: editá los espectáculos desde el modo edición.</p>
  </div>
 </section>
 <section class="section" id="medios">
@@ -79,24 +154,559 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:30px 24px;color:
 </section>
 </main>
 <footer><div class="footerinner"><div class="footerbrand"><img src="data:image/webp;base64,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" alt=""><span><strong>MAQUETAS</strong><br><small>TEATRO INDEPENDIENTE</small></span></div><small>© <span id="year"></span> MAQUETAS · BUENOS AIRES</small><a href="#inicio">VOLVER ARRIBA ↑</a></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+/* =========================================================
+   MAQUETAS — Supabase + calendario + edición local de textos
+   ========================================================= */
+
+const SUPABASE_URL = 'https://vcnfqvmbcoowubioqvje.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_0Ta-L11s-yu_6ww2nEDDTA_9lQw89zH';
+
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+/* ---------- EDICIÓN LOCAL DE TEXTOS: se conserva ---------- */
+
 const defaults = {};
-let editing=false;
-const editable=[...document.querySelectorAll('[data-edit]')];
-editable.forEach((el,i)=>{el.dataset.editId='e'+i;defaults['e'+i]=el.innerHTML;});
-function enableEdit(on){editing=on;document.body.classList.toggle('editing',on);document.getElementById('editbar').classList.toggle('show',on);editable.forEach(el=>{el.contentEditable=on?'true':'false';});document.getElementById('editBtn').textContent=on?'✓ EDITANDO':'✎ EDITAR SITIO';if(!on)saveEdits();}
-function saveEdits(){const data={};editable.forEach(el=>data[el.dataset.editId]=el.innerHTML);localStorage.setItem('maquetasEdits',JSON.stringify(data));}
-function loadEdits(){try{const data=JSON.parse(localStorage.getItem('maquetasEdits')||'{}');editable.forEach(el=>{if(data[el.dataset.editId])el.innerHTML=data[el.dataset.editId];});}catch(e){}}
-document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{document.querySelectorAll('nav a').forEach(x=>x.classList.remove('active'));a.classList.add('active');}));
-const months=[{name:'Diciembre 2026',days:31,start:1,events:[{day:5,title:'La última función',type:'TEATRO',time:'20:30',place:'Sala por confirmar'},{day:12,title:'Cuerpos en escena',type:'DANZA / PERFORMANCE',time:'21:00',place:'Espacio por confirmar'},{day:18,title:'Proyecto Umbral',type:'EXPERIMENTAL',time:'20:00',place:'Sala por confirmar'},{day:22,title:'Encuentro abierto',type:'ENCUENTRO',time:'19:00',place:'Espacio por confirmar'}]},{name:'Enero 2027',days:31,start:4,events:[]},{name:'Febrero 2027',days:28,start:0,events:[]}];
-let monthIndex=0,selectedDay=null;
-function renderCalendar(){const m=months[monthIndex],cal=document.getElementById('calendar');document.getElementById('monthTitle').textContent=m.name;cal.innerHTML='';['LUN','MAR','MIÉ','JUE','VIE','SÁB','DOM'].forEach(d=>{let x=document.createElement('div');x.className='weekday';x.textContent=d;cal.append(x)});for(let i=0;i<m.start;i++){let x=document.createElement('div');x.className='day empty';cal.append(x)}for(let d=1;d<=m.days;d++){let x=document.createElement('button');x.className='day'+(m.events.some(e=>e.day===d)?' has-event':'')+(selectedDay===d?' selected':'');x.textContent=d;x.addEventListener('click',()=>{selectedDay=d;renderCalendar()});cal.append(x)}const list=document.getElementById('eventlist');list.innerHTML='';let events=m.events.filter(e=>selectedDay===null||e.day===selectedDay);if(!events.length){let p=document.createElement('p');p.style.color='#b9adb2';p.textContent=selectedDay?'No hay actividades cargadas para este día.':'Todavía no hay actividades publicadas para este mes.';list.append(p)}events.forEach(e=>{let row=document.createElement('div');row.className='event';row.innerHTML=`<div class="eventdate">${String(e.day).padStart(2,'0')}<small>${m.name.split(' ')[0].toUpperCase()}</small></div><div><small>${e.type}</small><h4>${e.title}</h4><p>${e.time} · ${e.place}</p></div><span class="eventaction" style="color:#d78ba2;font-size:11px">MAQUETAS</span>`;list.append(row)});}
-document.getElementById('prevMonth').onclick=()=>{monthIndex=Math.max(0,monthIndex-1);selectedDay=null;renderCalendar()};document.getElementById('nextMonth').onclick=()=>{monthIndex=Math.min(months.length-1,monthIndex+1);selectedDay=null;renderCalendar()};
-document.getElementById('contactForm').addEventListener('submit',e=>{e.preventDefault();const f=e.target;const subject=encodeURIComponent('Consulta desde la web de Maquetas');const body=encodeURIComponent('Nombre: '+f.querySelector('input').value+'\nEmail: '+f.querySelectorAll('input')[1].value+'\n\n'+f.querySelector('textarea').value);window.location.href='mailto:hola@maquetas.com.ar?subject='+subject+'&body='+body;});
-document.getElementById('year').textContent=new Date().getFullYear();
-const editButton=document.createElement('button');editButton.className='btn small';editButton.id='editBtn';editButton.textContent='✎ EDITAR SITIO';editButton.style.position='fixed';editButton.style.right='18px';editButton.style.bottom='18px';editButton.style.zIndex='20';editButton.style.boxShadow='0 5px 25px #0009';document.body.append(editButton);editButton.onclick=()=>enableEdit(!editing);
-document.getElementById('doneBtn').onclick=()=>enableEdit(false);
-document.getElementById('resetBtn').onclick=()=>{if(confirm('¿Restablecer todos los textos originales?')){localStorage.removeItem('maquetasEdits');editable.forEach(el=>el.innerHTML=defaults[el.dataset.editId]);}};
-loadEdits();renderCalendar();
+let editing = false;
+const editable = [...document.querySelectorAll('[data-edit]')];
+
+editable.forEach((el, i) => {
+  el.dataset.editId = 'e' + i;
+  defaults['e' + i] = el.innerHTML;
+});
+
+function enableEdit(on) {
+  editing = on;
+  document.body.classList.toggle('editing', on);
+  document.getElementById('editbar').classList.toggle('show', on);
+  editable.forEach(el => {
+    el.contentEditable = on ? 'true' : 'false';
+  });
+  document.getElementById('editBtn').textContent =
+    on ? '✓ EDITANDO' : '✎ EDITAR SITIO';
+  if (!on) saveEdits();
+}
+
+function saveEdits() {
+  const data = {};
+  editable.forEach(el => {
+    data[el.dataset.editId] = el.innerHTML;
+  });
+  localStorage.setItem('maquetasEdits', JSON.stringify(data));
+}
+
+function loadEdits() {
+  try {
+    const data = JSON.parse(localStorage.getItem('maquetasEdits') || '{}');
+    editable.forEach(el => {
+      if (data[el.dataset.editId]) {
+        el.innerHTML = data[el.dataset.editId];
+      }
+    });
+  } catch (e) {
+    console.warn('No se pudieron cargar los textos guardados.', e);
+  }
+}
+
+document.querySelectorAll('nav a').forEach(a => {
+  a.addEventListener('click', () => {
+    document.querySelectorAll('nav a').forEach(x => x.classList.remove('active'));
+    a.classList.add('active');
+  });
+});
+
+/* ---------- CALENDARIO DINÁMICO ---------- */
+
+const calendar = document.getElementById('calendar');
+const eventList = document.getElementById('eventlist');
+const monthTitle = document.getElementById('monthTitle');
+const calendarHint = document.getElementById('calendarHint');
+
+let events = [];
+let viewDate = new Date();
+viewDate = new Date(viewDate.getFullYear(), viewDate.getMonth(), 1);
+let selectedDate = null;
+let currentUser = null;
+let currentProfile = null;
+let canEditEvents = false;
+let editingEventId = null;
+
+const pad = n => String(n).padStart(2, '0');
+
+function dateKey(year, month, day) {
+  return `${year}-${pad(month + 1)}-${pad(day)}`;
+}
+
+function monthName(year, month) {
+  const name = new Intl.DateTimeFormat('es-AR', {
+    month: 'long',
+    year: 'numeric'
+  }).format(new Date(year, month, 1));
+
+  return name.charAt(0).toUpperCase() + name.slice(1);
+}
+
+function showCalendarMessage(message) {
+  calendarHint.textContent = message;
+}
+
+async function loadEvents() {
+  showCalendarMessage('Cargando cartelera...');
+
+  const { data, error } = await db
+    .from('events')
+    .select('*')
+    .order('event_date', { ascending: true })
+    .order('event_time', { ascending: true });
+
+  if (error) {
+    console.error('Error al cargar eventos:', error);
+    showCalendarMessage('No se pudo cargar la cartelera. Revisá la conexión con Supabase.');
+    return;
+  }
+
+  events = data || [];
+  showCalendarMessage(
+    canEditEvents
+      ? 'Modo de administración habilitado. Podés agregar, editar o eliminar actividades.'
+      : 'Cartelera de Maquetas. Las próximas actividades se publican aquí.'
+  );
+
+  renderCalendar();
+}
+
+function renderCalendar() {
+  const year = viewDate.getFullYear();
+  const month = viewDate.getMonth();
+  const firstDay = new Date(year, month, 1);
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const mondayOffset = (firstDay.getDay() + 6) % 7;
+
+  monthTitle.textContent = monthName(year, month);
+  calendar.innerHTML = '';
+
+  ['LUN', 'MAR', 'MIÉ', 'JUE', 'VIE', 'SÁB', 'DOM'].forEach(day => {
+    const heading = document.createElement('div');
+    heading.className = 'weekday';
+    heading.textContent = day;
+    calendar.append(heading);
+  });
+
+  for (let i = 0; i < mondayOffset; i++) {
+    const empty = document.createElement('div');
+    empty.className = 'day empty';
+    calendar.append(empty);
+  }
+
+  for (let day = 1; day <= daysInMonth; day++) {
+    const key = dateKey(year, month, day);
+    const hasEvent = events.some(event => event.event_date === key);
+
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className =
+      'day' +
+      (hasEvent ? ' has-event' : '') +
+      (selectedDate === key ? ' selected' : '');
+    button.textContent = day;
+    button.setAttribute('aria-label', `${day} de ${monthName(year, month)}`);
+
+    button.addEventListener('click', () => {
+      selectedDate = selectedDate === key ? null : key;
+      renderCalendar();
+    });
+
+    calendar.append(button);
+  }
+
+  renderEventList();
+}
+
+function createActionButton(label, className, callback) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = className;
+  button.textContent = label;
+  button.addEventListener('click', callback);
+  return button;
+}
+
+function renderEventList() {
+  eventList.innerHTML = '';
+
+  const year = viewDate.getFullYear();
+  const month = viewDate.getMonth();
+
+  let monthEvents = events.filter(event => {
+    const parts = event.event_date.split('-').map(Number);
+    return parts[0] === year && parts[1] === month + 1;
+  });
+
+  if (selectedDate) {
+    monthEvents = monthEvents.filter(event => event.event_date === selectedDate);
+  }
+
+  if (!monthEvents.length) {
+    const message = document.createElement('p');
+    message.style.color = '#b9adb2';
+    message.textContent = selectedDate
+      ? 'No hay actividades cargadas para este día.'
+      : 'Todavía no hay actividades publicadas para este mes.';
+    eventList.append(message);
+    return;
+  }
+
+  monthEvents.forEach(event => {
+    const row = document.createElement('div');
+    row.className = 'event';
+
+    const [year, month, day] = event.event_date.split('-').map(Number);
+
+    const date = document.createElement('div');
+    date.className = 'eventdate';
+    date.textContent = pad(day);
+
+    const dateMonth = document.createElement('small');
+    dateMonth.textContent = new Intl.DateTimeFormat('es-AR', {
+      month: 'short'
+    }).format(new Date(year, month - 1, day)).toUpperCase();
+    date.append(dateMonth);
+
+    const details = document.createElement('div');
+
+    const category = document.createElement('small');
+    category.textContent = event.category || 'ACTIVIDAD';
+
+    const title = document.createElement('h4');
+    title.textContent = event.title;
+
+    const description = document.createElement('p');
+    const info = [event.event_time, event.venue].filter(Boolean).join(' · ');
+    description.textContent = info || 'MAQUETAS';
+
+    details.append(category, title, description);
+
+    if (event.description) {
+      const extra = document.createElement('p');
+      extra.textContent = event.description;
+      extra.style.marginTop = '6px';
+      details.append(extra);
+    }
+
+    row.append(date, details);
+
+    if (canEditEvents) {
+      const actions = document.createElement('div');
+      actions.className = 'eventaction eventactions';
+
+      actions.append(
+        createActionButton('EDITAR', 'btn small ghost', () => openEventForm(event)),
+        createActionButton('ELIMINAR', 'btn small ghost', () => deleteEvent(event))
+      );
+
+      row.append(actions);
+    } else {
+      const label = document.createElement('span');
+      label.className = 'eventaction';
+      label.style.cssText = 'color:#d78ba2;font-size:11px';
+      label.textContent = 'MAQUETAS';
+      row.append(label);
+    }
+
+    eventList.append(row);
+  });
+}
+
+document.getElementById('prevMonth').addEventListener('click', () => {
+  viewDate = new Date(viewDate.getFullYear(), viewDate.getMonth() - 1, 1);
+  selectedDate = null;
+  renderCalendar();
+});
+
+document.getElementById('nextMonth').addEventListener('click', () => {
+  viewDate = new Date(viewDate.getFullYear(), viewDate.getMonth() + 1, 1);
+  selectedDate = null;
+  renderCalendar();
+});
+
+/* ---------- INICIO DE SESIÓN Y PERMISOS ---------- */
+
+const loggedOut = document.getElementById('loggedOut');
+const loggedIn = document.getElementById('loggedIn');
+const authMessage = document.getElementById('authMessage');
+const editorTools = document.getElementById('editorTools');
+
+async function refreshAuthState(sessionOverride) {
+  let session = sessionOverride;
+
+  if (session === undefined) {
+    const { data, error } = await db.auth.getSession();
+
+    if (error) {
+      authMessage.textContent = 'No se pudo verificar la sesión.';
+      return;
+    }
+
+    session = data.session;
+  }
+
+  currentUser = session?.user || null;
+  currentProfile = null;
+  canEditEvents = false;
+
+  if (currentUser) {
+    const { data: profile, error } = await db
+      .from('profiles')
+      .select('id,email,full_name,status,role')
+      .eq('id', currentUser.id)
+      .single();
+
+    if (!error && profile) {
+      currentProfile = profile;
+      canEditEvents = profile.status === 'approved';
+    }
+
+    loggedOut.hidden = true;
+    loggedIn.hidden = false;
+    document.getElementById('userLabel').textContent =
+      currentProfile?.email || currentUser.email || 'Usuario conectado';
+
+    if (!currentProfile) {
+      authMessage.textContent =
+        'No pudimos verificar tu perfil. Contactá al administrador.';
+    } else if (currentProfile.status === 'pending') {
+      authMessage.textContent =
+        'Tu cuenta está pendiente de aprobación. Todavía no podés editar la cartelera.';
+    } else if (currentProfile.status === 'revoked' || currentProfile.status === 'rejected') {
+      authMessage.textContent =
+        'Tu cuenta no tiene autorización para editar la cartelera.';
+    } else if (canEditEvents) {
+      authMessage.textContent =
+        `Acceso habilitado: ${currentProfile.role === 'admin' ? 'administrador' : 'editor'}.`;
+    }
+  } else {
+    loggedOut.hidden = false;
+    loggedIn.hidden = true;
+    authMessage.textContent = '';
+  }
+
+  editorTools.hidden = !canEditEvents;
+  renderCalendar();
+
+  if (canEditEvents) {
+    showCalendarMessage('Modo de administración habilitado. Podés agregar, editar o eliminar actividades.');
+  } else {
+    showCalendarMessage('Cartelera de Maquetas. Las próximas actividades se publican aquí.');
+  }
+}
+
+document.getElementById('loginForm').addEventListener('submit', async e => {
+  e.preventDefault();
+
+  const email = document.getElementById('loginEmail').value.trim();
+  const password = document.getElementById('loginPassword').value;
+
+  authMessage.textContent = 'Ingresando...';
+
+  const { error } = await db.auth.signInWithPassword({ email, password });
+
+  if (error) {
+    authMessage.textContent = 'No se pudo iniciar sesión. Revisá tu email y contraseña.';
+    console.error(error);
+    return;
+  }
+
+  document.getElementById('loginPassword').value = '';
+  await refreshAuthState();
+});
+
+document.getElementById('logoutBtn').addEventListener('click', async () => {
+  const { error } = await db.auth.signOut();
+
+  if (error) {
+    authMessage.textContent = 'No se pudo cerrar la sesión.';
+    return;
+  }
+
+  closeEventForm();
+  await refreshAuthState(null);
+});
+
+db.auth.onAuthStateChange((_event, session) => {
+  // Se difiere la consulta para no ejecutar operaciones de Auth dentro del callback.
+  setTimeout(() => refreshAuthState(session), 0);
+});
+
+/* ---------- AGREGAR, EDITAR Y ELIMINAR EVENTOS ---------- */
+
+const eventForm = document.getElementById('eventForm');
+const eventFormMessage = document.getElementById('eventFormMessage');
+
+function openEventForm(event = null) {
+  if (!canEditEvents) return;
+
+  editingEventId = event?.id || null;
+  eventForm.reset();
+  eventFormMessage.textContent = '';
+
+  document.getElementById('eventFormTitle').textContent =
+    event ? 'Editar evento' : 'Nuevo evento';
+
+  document.getElementById('eventTitle').value = event?.title || '';
+  document.getElementById('eventDate').value =
+    event?.event_date || selectedDate || dateKey(
+      viewDate.getFullYear(),
+      viewDate.getMonth(),
+      1
+    );
+  document.getElementById('eventTime').value = event?.event_time || '';
+  document.getElementById('eventCategory').value = event?.category || '';
+  document.getElementById('eventVenue').value = event?.venue || '';
+  document.getElementById('eventDescription').value = event?.description || '';
+  document.getElementById('eventImage').value = event?.image_url || '';
+
+  eventForm.hidden = false;
+  eventForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function closeEventForm() {
+  eventForm.hidden = true;
+  eventForm.reset();
+  editingEventId = null;
+  eventFormMessage.textContent = '';
+}
+
+document.getElementById('addEventBtn').addEventListener('click', () => {
+  openEventForm();
+});
+
+document.getElementById('cancelEventBtn').addEventListener('click', closeEventForm);
+
+eventForm.addEventListener('submit', async e => {
+  e.preventDefault();
+
+  if (!canEditEvents || !currentUser) {
+    eventFormMessage.textContent = 'No tenés permisos para realizar esta acción.';
+    return;
+  }
+
+  const eventData = {
+    title: document.getElementById('eventTitle').value.trim(),
+    event_date: document.getElementById('eventDate').value,
+    event_time: document.getElementById('eventTime').value.trim(),
+    category: document.getElementById('eventCategory').value.trim(),
+    venue: document.getElementById('eventVenue').value.trim(),
+    description: document.getElementById('eventDescription').value.trim(),
+    image_url: document.getElementById('eventImage').value.trim()
+  };
+
+  if (!eventData.title || !eventData.event_date) {
+    eventFormMessage.textContent = 'El título y la fecha son obligatorios.';
+    return;
+  }
+
+  eventFormMessage.textContent = 'Guardando...';
+
+  let result;
+
+  if (editingEventId) {
+    result = await db
+      .from('events')
+      .update(eventData)
+      .eq('id', editingEventId);
+  } else {
+    result = await db
+      .from('events')
+      .insert({
+        ...eventData,
+        created_by: currentUser.id
+      });
+  }
+
+  if (result.error) {
+    console.error('Error al guardar evento:', result.error);
+    eventFormMessage.textContent =
+      'No se pudo guardar el evento. Verificá tus permisos e intentá nuevamente.';
+    return;
+  }
+
+  const [year, month] = eventData.event_date.split('-').map(Number);
+  viewDate = new Date(year, month - 1, 1);
+  selectedDate = eventData.event_date;
+
+  closeEventForm();
+  await loadEvents();
+});
+
+async function deleteEvent(event) {
+  if (!canEditEvents) return;
+
+  const confirmed = confirm(`¿Querés eliminar "${event.title}" de la cartelera?`);
+  if (!confirmed) return;
+
+  const { error } = await db
+    .from('events')
+    .delete()
+    .eq('id', event.id);
+
+  if (error) {
+    console.error('Error al eliminar evento:', error);
+    alert('No se pudo eliminar el evento. Revisá tus permisos e intentá nuevamente.');
+    return;
+  }
+
+  await loadEvents();
+}
+
+/* ---------- FORMULARIO DE CONTACTO ---------- */
+
+document.getElementById('contactForm').addEventListener('submit', e => {
+  e.preventDefault();
+
+  const f = e.target;
+  const subject = encodeURIComponent('Consulta desde la web de Maquetas');
+  const body = encodeURIComponent(
+    'Nombre: ' + f.querySelector('input').value +
+    '\nEmail: ' + f.querySelectorAll('input')[1].value +
+    '\n\n' + f.querySelector('textarea').value
+  );
+
+  window.location.href =
+    'mailto:hola@maquetas.com.ar?subject=' + subject + '&body=' + body;
+});
+
+/* ---------- BOTÓN DE EDICIÓN LOCAL Y ARRANQUE ---------- */
+
+document.getElementById('year').textContent = new Date().getFullYear();
+
+const editButton = document.createElement('button');
+editButton.className = 'btn small';
+editButton.id = 'editBtn';
+editButton.textContent = '✎ EDITAR SITIO';
+editButton.style.position = 'fixed';
+editButton.style.right = '18px';
+editButton.style.bottom = '18px';
+editButton.style.zIndex = '20';
+editButton.style.boxShadow = '0 5px 25px #0009';
+document.body.append(editButton);
+
+editButton.onclick = () => enableEdit(!editing);
+
+document.getElementById('doneBtn').onclick = () => enableEdit(false);
+
+document.getElementById('resetBtn').onclick = () => {
+  if (confirm('¿Restablecer todos los textos originales?')) {
+    localStorage.removeItem('maquetasEdits');
+    editable.forEach(el => {
+      el.innerHTML = defaults[el.dataset.editId];
+    });
+  }
+};
+
+loadEdits();
+renderCalendar();
+refreshAuthState();
+loadEvents();
 </script>
 </body></html>

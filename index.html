@@ -71,18 +71,150 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:30px 24px;color:
   margin-top:25px;
 }
 
-/* Galería fotográfica: En escena */
-.media-tile.scene-photo{appearance:none;width:100%;min-width:0;border:1px solid #573042;padding:0;display:block;text-align:left;cursor:zoom-in;background:#10090d;isolation:isolate}
-.media-tile.scene-photo:before{z-index:1;background:linear-gradient(180deg,transparent 48%,rgba(10,5,8,.78))}
-.media-tile.scene-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .45s ease;z-index:0}
-.media-tile.scene-photo:hover img{transform:scale(1.045)}
-.media-tile.scene-photo span{position:absolute;left:18px;bottom:18px;z-index:2;color:#fff;text-shadow:0 2px 12px #000;font:normal 22px Georgia}
-.media-tile.scene-photo i{position:absolute;right:16px;bottom:17px;z-index:2;font-style:normal;font-size:20px;color:#fff}
-.gallery-lightbox[hidden]{display:none}
-.gallery-lightbox{position:fixed;inset:0;z-index:100;background:rgba(5,3,5,.94);display:flex;align-items:center;justify-content:center;padding:5vh 5vw}
-.gallery-lightbox img{max-width: min(100%, 1100px);max-height:90vh;width:auto;height:auto;object-fit:contain;box-shadow:0 15px 70px #000}
-.gallery-close{position:absolute;top:18px;right:24px;border:1px solid #a66a7e;background:#211219;color:#fff;width:44px;height:44px;font-size:30px;line-height:1}
-@media(max-width:760px){.media-tile.scene-photo img{object-position:center}.gallery-lightbox{padding:5vh 12px}.gallery-lightbox img{max-width:100%;max-height:86vh}}
+
+/* ---------- GALERÍA CARRUSEL ---------- */
+.scene-carousel {
+  position: relative;
+  width: 100%;
+  max-width: 950px;
+  margin: 0 auto;
+}
+
+.scene-view {
+  position: relative;
+  height: min(68vh, 650px);
+  min-height: 320px;
+  overflow: hidden;
+  background: #10090d;
+  border: 1px solid #573042;
+}
+
+.scene-view img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  cursor: zoom-in;
+  transition: opacity .25s ease;
+}
+
+.scene-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 46px;
+  height: 46px;
+  border: 1px solid rgba(255,255,255,.55);
+  border-radius: 50%;
+  background: rgba(16,12,15,.78);
+  color: white;
+  font-size: 27px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.scene-arrow:hover {
+  background: #8b2949;
+}
+
+.scene-arrow.prev { left: 16px; }
+.scene-arrow.next { right: 16px; }
+
+.scene-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 4px;
+  color: #e8dce1;
+  font-family: Georgia, serif;
+  font-size: 18px;
+}
+
+.scene-counter {
+  color: #c5aab5;
+  font: 12px Arial, sans-serif;
+  letter-spacing: .12em;
+}
+
+.scene-dots {
+  display: flex;
+  justify-content: center;
+  gap: 9px;
+  padding: 8px 0 0;
+}
+
+.scene-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #76515f;
+  cursor: pointer;
+}
+
+.scene-dot.active {
+  background: #ef1688;
+  transform: scale(1.25);
+}
+
+/* Foto ampliada */
+.gallery-lightbox[hidden] { display: none; }
+
+.gallery-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(5,3,5,.96);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5vh 5vw;
+}
+
+.gallery-lightbox img {
+  max-width: min(100%, 1100px);
+  max-height: 90vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  box-shadow: 0 15px 70px #000;
+}
+
+.gallery-close {
+  position: absolute;
+  top: 18px;
+  right: 24px;
+  border: 1px solid #a66a7e;
+  background: #211219;
+  color: #fff;
+  width: 44px;
+  height: 44px;
+  font-size: 30px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+@media(max-width:760px) {
+  .scene-view {
+    height: 62vh;
+    min-height: 280px;
+  }
+  .scene-arrow {
+    width: 38px;
+    height: 38px;
+    font-size: 23px;
+  }
+  .scene-arrow.prev { left: 9px; }
+  .scene-arrow.next { right: 9px; }
+  .scene-caption { font-size: 16px; }
+  .gallery-lightbox { padding: 5vh 12px; }
+  .gallery-lightbox img { max-width: 100%; max-height: 86vh; }
+}
+(max-width:760px){.media-tile.scene-photo img{object-position:center}.gallery-lightbox{padding:5vh 12px}.gallery-lightbox img{max-width:100%;max-height:86vh}}
 
 </style>
 </head>
@@ -150,20 +282,33 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:30px 24px;color:
     </div>
   </div>
 
-  <div class="media-grid">
-    <button class="media-tile scene-photo scene-photo-main" type="button" data-full="assets/en-escena-01.webp.png" aria-label="Ampliar foto de En escena 1">
-      <img src="assets/en-escena-01.webp.png" alt="Artista en escena, iluminada por una luz roja" loading="lazy">
-      <span>En escena</span>
-      <i aria-hidden="true">↗</i>
-    </button>
-    <button class="media-tile scene-photo" type="button" data-full="assets/en-escena-02.webp.png" aria-label="Ampliar foto de En escena 2">
-      <img src="assets/en-escena-02.webp.png" alt="Intérprete en una escena teatral de iluminación roja" loading="lazy">
-      <span>En escena</span>
-      <i aria-hidden="true">↗</i>
-    </button>
-    <div class="media-tile"><span data-edit>Detrás de escena</span></div>
-    <div class="media-tile"><span data-edit>Encuentros</span></div>
+
+<div class="scene-carousel">
+  <div class="scene-view">
+    <img
+      id="sceneImage"
+      src="assets/en-escena-01.webp"
+      alt="Fotografía de Maquetas en escena"
+      loading="eager"
+    >
+
+    <button class="scene-arrow prev" id="scenePrev" type="button" aria-label="Foto anterior">‹</button>
+    <button class="scene-arrow next" id="sceneNext" type="button" aria-label="Foto siguiente">›</button>
   </div>
+
+  <div class="scene-caption">
+    <span id="sceneCaption">En escena</span>
+    <span class="scene-counter" id="sceneCounter">1 / 2</span>
+  </div>
+
+  <div class="scene-dots" id="sceneDots" aria-label="Elegir fotografía"></div>
+</div>
+
+<div class="gallery-lightbox" id="galleryLightbox" hidden role="dialog" aria-modal="true" aria-label="Foto ampliada">
+  <button class="gallery-close" type="button" aria-label="Cerrar foto">×</button>
+  <img id="galleryLightboxImage" src="" alt="">
+</div>
+
 
   <div class="gallery-lightbox" id="galleryLightbox" hidden role="dialog" aria-modal="true" aria-label="Foto ampliada">
     <button class="gallery-close" type="button" aria-label="Cerrar foto">×</button>
@@ -786,33 +931,149 @@ async function deleteEvent(event) {
 }
 
 
-/* ---------- GALERÍA: AMPLIAR FOTOGRAFÍAS ---------- */
+/* ---------- GALERÍA CARRUSEL ---------- */
+
+// Para sumar fotos, agregá nuevas entradas a esta lista.
+// Cada foto debe estar previamente subida a la carpeta assets.
+const scenePhotos = [
+  {
+    src: 'assets/en-escena-01.webp.png',
+    alt: 'Artista en escena, iluminada por una luz roja',
+    caption: 'En escena'
+  },
+  {
+    src: 'assets/en-escena-02.webp.png',
+    alt: 'Intérprete en una escena teatral de iluminación roja',
+    caption: 'En escena'
+  },
+   {
+    src: 'vlcsnap-2026-12-20-00h49m17s717.png',
+    alt: 'Nueva fotografía de Maquetas',
+    caption: 'En escena'
+  },
+    {
+    src: 'vlcsnap-2026-12-20-00h49m28s229.png',
+    alt: 'Nueva fotografía de Maquetas',
+    caption: 'En escena'
+  }
+];
+
+const sceneImage = document.getElementById('sceneImage');
+const sceneCaption = document.getElementById('sceneCaption');
+const sceneCounter = document.getElementById('sceneCounter');
+const sceneDots = document.getElementById('sceneDots');
+const scenePrev = document.getElementById('scenePrev');
+const sceneNext = document.getElementById('sceneNext');
+
 const galleryLightbox = document.getElementById('galleryLightbox');
 const galleryLightboxImage = document.getElementById('galleryLightboxImage');
 const galleryClose = galleryLightbox.querySelector('.gallery-close');
-let galleryPreviousFocus = null;
 
-document.querySelectorAll('.scene-photo').forEach(photo => {
-  photo.addEventListener('click', () => {
-    galleryPreviousFocus = document.activeElement;
-    galleryLightboxImage.src = photo.dataset.full;
-    galleryLightboxImage.alt = photo.querySelector('img').alt;
-    galleryLightbox.hidden = false;
-    galleryClose.focus();
-  });
+let sceneIndex = 0;
+let galleryPreviousFocus = null;
+let touchStartX = 0;
+
+function showScenePhoto(index) {
+  sceneIndex = (index + scenePhotos.length) % scenePhotos.length;
+
+  const photo = scenePhotos[sceneIndex];
+
+  sceneImage.style.opacity = '0';
+
+  setTimeout(() => {
+    sceneImage.src = photo.src;
+    sceneImage.alt = photo.alt;
+    sceneCaption.textContent = photo.caption;
+    sceneCounter.textContent = `${sceneIndex + 1} / ${scenePhotos.length}`;
+    sceneImage.style.opacity = '1';
+
+    sceneDots.querySelectorAll('.scene-dot').forEach((dot, i) => {
+      dot.classList.toggle('active', i === sceneIndex);
+      dot.setAttribute('aria-current', i === sceneIndex ? 'true' : 'false');
+    });
+  }, 120);
+}
+
+// Crear los indicadores automáticamente
+scenePhotos.forEach((photo, index) => {
+  const dot = document.createElement('button');
+  dot.type = 'button';
+  dot.className = 'scene-dot';
+  dot.setAttribute('aria-label', `Ver fotografía ${index + 1}`);
+  dot.addEventListener('click', () => showScenePhoto(index));
+  sceneDots.appendChild(dot);
 });
+
+scenePrev.addEventListener('click', () => {
+  showScenePhoto(sceneIndex - 1);
+});
+
+sceneNext.addEventListener('click', () => {
+  showScenePhoto(sceneIndex + 1);
+});
+
+// Ampliar fotografía al hacer clic
+sceneImage.addEventListener('click', () => {
+  galleryPreviousFocus = document.activeElement;
+  galleryLightboxImage.src = scenePhotos[sceneIndex].src;
+  galleryLightboxImage.alt = scenePhotos[sceneIndex].alt;
+  galleryLightbox.hidden = false;
+  galleryClose.focus();
+});
+
 function closeGalleryLightbox() {
   galleryLightbox.hidden = true;
   galleryLightboxImage.src = '';
-  if (galleryPreviousFocus) galleryPreviousFocus.focus();
+
+  if (galleryPreviousFocus) {
+    galleryPreviousFocus.focus();
+  }
 }
+
 galleryClose.addEventListener('click', closeGalleryLightbox);
+
 galleryLightbox.addEventListener('click', event => {
-  if (event.target === galleryLightbox) closeGalleryLightbox();
+  if (event.target === galleryLightbox) {
+    closeGalleryLightbox();
+  }
 });
+
+// Pasar fotos con las flechas del teclado
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && !galleryLightbox.hidden) closeGalleryLightbox();
+  if (!galleryLightbox.hidden) {
+    if (event.key === 'Escape') closeGalleryLightbox();
+    return;
+  }
+
+  if (event.key === 'ArrowRight') showScenePhoto(sceneIndex + 1);
+  if (event.key === 'ArrowLeft') showScenePhoto(sceneIndex - 1);
 });
+
+// Deslizar con el dedo en celulares
+const sceneView = document.querySelector('.scene-view');
+
+sceneView.addEventListener('touchstart', event => {
+  touchStartX = event.changedTouches[0].screenX;
+}, { passive: true });
+
+sceneView.addEventListener('touchend', event => {
+  const touchEndX = event.changedTouches[0].screenX;
+  const difference = touchEndX - touchStartX;
+
+  if (Math.abs(difference) > 45) {
+    if (difference < 0) {
+      showScenePhoto(sceneIndex + 1);
+    } else {
+      showScenePhoto(sceneIndex - 1);
+    }
+  }
+}, { passive: true });
+
+// Mostrar la primera foto al cargar
+showScenePhoto(0);
+
+/* ---------- FIN DE GALERÍA CARRUSEL ---------- */
+
 
 /* ---------- FORMULARIO DE CONTACTO ---------- */
 

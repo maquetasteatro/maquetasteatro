@@ -1096,19 +1096,6 @@ document.getElementById('contactForm').addEventListener('submit', e => {
 
 document.getElementById('year').textContent = new Date().getFullYear();
 
-const editButton = document.createElement('button');
-editButton.className = 'btn small';
-editButton.id = 'editBtn';
-editButton.textContent = '✎ EDITAR SITIO';
-editButton.style.position = 'fixed';
-editButton.style.right = '18px';
-editButton.style.bottom = '18px';
-editButton.style.zIndex = '20';
-editButton.style.boxShadow = '0 5px 25px #0009';
-document.body.append(editButton);
-
-editButton.onclick = () => enableEdit(!editing);
-
 document.getElementById('doneBtn').onclick = () => enableEdit(false);
 
 document.getElementById('resetBtn').onclick = () => {

@@ -16,7 +16,30 @@ nav{display:flex;gap:7px;flex-wrap:wrap}nav a{font-size:11px;letter-spacing:.14e
 .editbar{background:#24121a;border-bottom:1px solid #743148;padding:9px 24px;display:none}.editbar.show{display:block}.editinner{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.editinner span{font-size:12px;color:#e8cbd5}
 .btn{border:1px solid #8b3b56;color:#fff;background:#74223d;padding:10px 15px;font-size:11px;letter-spacing:.1em;text-transform:uppercase}.btn:hover{background:#a32e52}.btn.ghost{background:transparent;border-color:#76616a;color:#e4dce0}.btn.small{padding:7px 10px;font-size:10px}
 main{max-width:1180px;margin:auto;padding:0 24px}.hero{min-height:610px;display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:50px;padding:72px 0 65px}.eyebrow{color:#d37b99;font-size:11px;letter-spacing:.24em;text-transform:uppercase}.hero h1{font-family:Georgia,serif;font-size:clamp(48px,7vw,88px);line-height:.98;letter-spacing:-.055em;font-weight:normal;margin:18px 0 22px}.hero h1 em{color:#d45b7d;font-style:italic}.hero p{max-width:510px;color:#c4b8bd;font-size:17px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.heroart{position:relative;min-height:440px;background:radial-gradient(ellipse at 55% 48%,#7e2542 0,#3d1828 32%,#1a1015 70%);border:1px solid #623044;overflow:hidden;display:flex;align-items:center;justify-content:center}.heroart:before{content:"";position:absolute;width:75%;height:120%;border:1px solid rgba(226,183,197,.3);transform:rotate(18deg)}.heroart:after{content:"";position:absolute;width:48%;height:85%;border:1px solid rgba(226,183,197,.23);transform:rotate(-13deg)}.heroart img{width:47%;max-width:270px;position:relative;z-index:1;filter:drop-shadow(0 20px 35px #090609)}
-.section{padding:70px 0;border-top:1px solid var(--line)}.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:28px}.section h2{font:normal clamp(36px,5vw,55px)/1 Georgia,serif;margin:10px 0}.sectionintro{color:var(--muted);max-width:580px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card{background:var(--panel);border:1px solid var(--line);padding:24px;min-height:180px}.card .num{color:#d46a8a;font:italic 25px Georgia}.card h3{font:normal 25px Georgia;margin:14px 0 8px}.card p{font-size:13px;color:#b9adb2;margin:0}
+.section{padding:70px 0;border-top:1px solid var(--line)}.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:28px}.section h2{font:normal clamp(36px,5vw,55px)/1 Georgia,serif;margin:10px 0}.sectionintro{color:var(--muted);max-width:580px}.cards{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:15px;
+}
+
+.card{
+  background:var(--panel);
+  border:1px solid var(--line);
+  padding:30px;
+  min-height:180px;
+  transition:background .25s, border-color .25s, transform .25s;
+}
+
+.card:hover{
+  background:var(--panel2);
+  border-color:#9e4563;
+  transform:translateY(-3px);
+}
+
+.card h3{
+  font:normal 27px Georgia;
+  margin:0;
+}.card{background:var(--panel);border:1px solid var(--line);padding:24px;min-height:180px}.card .num{color:#d46a8a;font:italic 25px Georgia}.card h3{font:normal 25px Georgia;margin:14px 0 8px}.card p{font-size:13px;color:#b9adb2;margin:0}
 .feature{display:grid;grid-template-columns:1fr 1fr;background:var(--panel);border:1px solid var(--line)}.featurevisual{min-height:310px;background:linear-gradient(145deg,#56172e,#1b1117 70%);display:flex;align-items:center;justify-content:center;padding:30px}.featurevisual img{width:120px}.featuretext{padding:40px;align-self:center}.featuretext h3{font:normal 35px Georgia;margin:12px 0}.featuretext p{color:#c4b8bd}
 .calendarbox{background:var(--panel);border:1px solid var(--line);padding:22px}.calhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}.calhead h3{font:normal 25px Georgia;margin:0}.calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.weekday{text-align:center;color:#d17a96;font-size:10px;letter-spacing:.1em;padding:7px}.day{min-height:66px;border:1px solid #392630;background:#171015;color:#e9e0e4;text-align:left;padding:8px;position:relative}.day:hover{border-color:#bd5474}.day.has-event:after{content:"";width:6px;height:6px;border-radius:50%;background:#ef6b98;position:absolute;bottom:9px;left:10px}.day.selected{background:#652039;border-color:#c15b7c}.day.empty{visibility:hidden}.eventlist{margin-top:22px;display:grid;gap:10px}.event{display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:16px;padding:15px;background:#21151b;border:1px solid #3e2932}.eventdate{font:normal 25px Georgia;color:#e48aa5}.event small{display:block;color:#ce8199;font-size:10px;letter-spacing:.12em}.event h4{margin:2px 0;font:normal 20px Georgia}.event p{margin:0;color:#aa9da3;font-size:12px}
 .media-grid{display:grid;grid-template-columns:1.2fr .8fr .8fr;grid-template-rows:190px 190px;gap:12px}.media-tile{background:linear-gradient(145deg,#69223d,#21131a);border:1px solid #573042;display:flex;align-items:end;padding:18px;position:relative;overflow:hidden}.media-tile:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 65% 25%,rgba(245,150,180,.22),transparent 42%)}.media-tile span{position:relative;font:normal 22px Georgia}.media-tile:first-child{grid-row:span 2}.media-tile:nth-child(2){background:linear-gradient(145deg,#353039,#151116)}.media-tile:nth-child(3){background:linear-gradient(145deg,#8c2948,#29131d)}.media-tile:nth-child(4){background:linear-gradient(145deg,#3b2732,#171116)}
@@ -246,10 +269,24 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:30px 24px;color:
 <section class="section" id="nosotros">
  <div class="sectionhead"><div><div class="eyebrow">QUIÉNES SOMOS</div><h2 data-edit>Un espacio para hacer.</h2><p class="sectionintro" data-edit>Maquetas es una compañía independiente que impulsa proyectos artísticos en distintas escalas y formatos. Nos mueve el trabajo colectivo, la investigación escénica y la posibilidad de imaginar otras formas de contar.</p></div></div>
  <div class="cards">
-  <article class="card"><div class="num">01</div><h3 data-edit>Lo individual como grupal</h3><p data-edit>Cada texto toma nueva forma y color bajo los distintas artistas que lo interpretan. Nunca un espectáculo será igual al anterior.</p></article>
-  <article class="card"><div class="num">02</div><h3 data-edit>Explorar al ser</h3><p data-edit>Historias que buscan despertar distintas emocionesen el espectador. Cuentos lúgubres, mitos que cobran vida y relatos que nunca debieron ser contados.</p></article>
-  <article class="card"><div class="num">03</div><h3 data-edit>La belleza de lo diferente</h3><p data-edit>Único en su estilo, Maquetas propone una experiencia distinta. Quitar la cortina de lo cotidiano y encontrarnos con lo que solemos ignorar.</p></article>
- </div>
+
+  <a class="card" href="#ciclo-gotico">
+    <h3>Ciclo gótico</h3>
+  </a>
+
+  <a class="card" href="#ciclo-humor">
+    <h3>Ciclo de humor</h3>
+  </a>
+
+  <a class="card" href="#pulsar">
+    <h3>Pulsar</h3>
+  </a>
+
+  <a class="card" href="#mitos-leyendas">
+    <h3>Mitos y leyendas</h3>
+  </a>
+
+</div>
 </section>
 
 <section class="section" id="cartelera">

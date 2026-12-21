@@ -324,7 +324,25 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:30px 24px;color:
     font-size: 28px;
   }
 }
+.login-link {
+  display: inline-block;
+  padding: 9px 16px;
+  margin-left: 20px;
+  border: 1px solid var(--pink);
+  border-radius: 5px;
+  color: var(--pink);
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
 
+.login-link:hover {
+  background: var(--pink);
+  color: white;
+}
 </style>
 </head>
 <body>
@@ -333,13 +351,15 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:30px 24px;color:
  <div class="navwrap">
   <a class="brand" href="#inicio"><img src="data:image/webp;base64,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" alt="Logo Maquetas"><span><strong>MAQUETAS</strong><small>COMPAÑÍA DE TEATRO INDEPENDIENTE</small></span></a>
   <nav>
-  <a href="#inicio" class="active">INICIO</a>
-  <a href="#cartelera">CARTELERA</a>
-  <a href="#medios">MEDIOS</a>
-  <a href="#contacto">CONTACTO</a>
-  <a href="#equipo">EQUIPO</a>
-</nav>
- </div>
+      <a href="#inicio" class="active">INICIO</a>
+      <a href="#cartelera">CARTELERA</a>
+      <a href="#medios">MEDIOS</a>
+      <a href="#contacto">CONTACTO</a>
+      <a href="equipo.html">EQUIPO</a>
+    </nav>
+
+    <a href="login.html" class="login-link">LOG IN</a>
+  </div>
 </header>
 <div class="editbar" id="editbar"><div class="editinner"><span>✎ MODO EDICIÓN ACTIVADO — hacé clic sobre los textos para modificarlos. Los cambios se guardan en este navegador.</span><div><button class="btn small ghost" id="resetBtn">Restablecer textos</button><button class="btn small" id="doneBtn">Salir de edición</button></div></div></div>
 <main>
@@ -471,31 +491,15 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:30px 24px;color:
   </div>
 </section>
 
-<section class="section" id="equipo">
-  <div class="sectionhead">
-    <div>
-      <div class="eyebrow">ACCESO PRIVADO</div>
-      <h2>Equipo Maquetas.</h2>
-      <p class="sectionintro">Espacio de administración de la cartelera.</p>
-    </div>
-  </div>
-
+<section class="section" id="adminSection" hidden>
   <div class="calendarbox">
-    <div id="loggedOut" class="authpanel">
-      <h4>Ingreso al equipo</h4>
-      <form id="loginForm">
-        <div class="authrow">
-          <input id="loginEmail" type="email" placeholder="Email" required>
-          <input id="loginPassword" type="password" placeholder="Contraseña" required>
-          <button class="btn" type="submit">INGRESAR</button>
-        </div>
-      </form>
-    </div>
 
     <div id="loggedIn" hidden>
       <div class="authrow">
         <span id="userLabel" class="authmessage"></span>
-        <button class="btn small ghost" id="logoutBtn" type="button">CERRAR SESIÓN</button>
+        <button class="btn small ghost" id="logoutBtn" type="button">
+          CERRAR SESIÓN
+        </button>
       </div>
     </div>
 
@@ -503,7 +507,9 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:30px 24px;color:
 
     <div id="editorTools" class="calendar-tools" hidden>
       <p class="sectionintro">Administración de actividades y funciones.</p>
-      <button class="btn" id="addEventBtn" type="button">+ AGREGAR EVENTO</button>
+      <button class="btn" id="addEventBtn" type="button">
+        + AGREGAR EVENTO
+      </button>
     </div>
 
     <form id="eventForm" class="eventform" hidden>
@@ -517,12 +523,15 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:30px 24px;color:
         <label>FECHA
           <input id="eventDate" type="date" required>
         </label>
+
         <label>HORARIO
           <input id="eventTime" type="text" placeholder="20:30">
         </label>
+
         <label>CATEGORÍA
           <input id="eventCategory" type="text" placeholder="TEATRO">
         </label>
+
         <label>LUGAR
           <input id="eventVenue" type="text" placeholder="Sala / espacio">
         </label>
@@ -543,6 +552,7 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:30px 24px;color:
 
       <p class="authmessage" id="eventFormMessage" aria-live="polite"></p>
     </form>
+
   </div>
 </section>
 </main>
@@ -825,7 +835,7 @@ document.getElementById('nextMonth').addEventListener('click', () => {
 
 /* ---------- INICIO DE SESIÓN Y PERMISOS ---------- */
 
-const loggedOut = document.getElementById('loggedOut');
+const adminSection = document.getElementById('adminSection');
 const loggedIn = document.getElementById('loggedIn');
 const authMessage = document.getElementById('authMessage');
 const editorTools = document.getElementById('editorTools');
@@ -860,8 +870,8 @@ async function refreshAuthState(sessionOverride) {
       canEditEvents = profile.status === 'approved';
     }
 
-    loggedOut.hidden = true;
-    loggedIn.hidden = false;
+   adminSection.hidden = false;
+loggedIn.hidden = false;
     document.getElementById('userLabel').textContent =
       currentProfile?.email || currentUser.email || 'Usuario conectado';
 
@@ -878,11 +888,11 @@ async function refreshAuthState(sessionOverride) {
       authMessage.textContent =
         `Acceso habilitado: ${currentProfile.role === 'admin' ? 'administrador' : 'editor'}.`;
     }
-  } else {
-    loggedOut.hidden = false;
-    loggedIn.hidden = true;
-    authMessage.textContent = '';
-  }
+} else {
+  adminSection.hidden = true;
+  loggedIn.hidden = true;
+  authMessage.textContent = '';
+}
 
   editorTools.hidden = !canEditEvents;
   renderCalendar();
@@ -893,26 +903,6 @@ async function refreshAuthState(sessionOverride) {
     showCalendarMessage('Cartelera de Maquetas. Las próximas actividades se publican aquí.');
   }
 }
-
-document.getElementById('loginForm').addEventListener('submit', async e => {
-  e.preventDefault();
-
-  const email = document.getElementById('loginEmail').value.trim();
-  const password = document.getElementById('loginPassword').value;
-
-  authMessage.textContent = 'Ingresando...';
-
-  const { error } = await db.auth.signInWithPassword({ email, password });
-
-  if (error) {
-    authMessage.textContent = 'No se pudo iniciar sesión. Revisá tu email y contraseña.';
-    console.error(error);
-    return;
-  }
-
-  document.getElementById('loginPassword').value = '';
-  await refreshAuthState();
-});
 
 document.getElementById('logoutBtn').addEventListener('click', async () => {
   const { error } = await db.auth.signOut();

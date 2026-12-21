@@ -1,0 +1,268 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acceso | Maquetas</title>
+
+  <style>
+    :root {
+      --bg: #100c0f;
+      --panel: #1b1217;
+      --pink: #ef1688;
+      --silver: #c5bec2;
+      --muted: #a99da3;
+      --line: #49303a;
+      --white: #f5eff2;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--white);
+      font-family: Arial, Helvetica, sans-serif;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .page-header {
+      padding: 22px 7%;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      color: var(--white);
+      text-decoration: none;
+      font-size: 20px;
+      letter-spacing: 2px;
+    }
+
+    .brand small {
+      display: block;
+      color: var(--muted);
+      font-size: 9px;
+      letter-spacing: 1px;
+      margin-top: 4px;
+    }
+
+    .back-link {
+      color: var(--silver);
+      text-decoration: none;
+      font-size: 13px;
+    }
+
+    .back-link:hover {
+      color: var(--pink);
+    }
+
+    main {
+      width: min(420px, 90%);
+      margin: auto;
+      padding: 55px 0;
+    }
+
+    .login-box {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 35px;
+    }
+
+    .eyebrow {
+      color: var(--pink);
+      font-size: 11px;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-family: Georgia, serif;
+      font-weight: normal;
+      font-size: 32px;
+      margin: 0 0 12px;
+    }
+
+    .intro {
+      color: var(--silver);
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 28px;
+    }
+
+    label {
+      display: block;
+      color: var(--silver);
+      font-size: 12px;
+      margin-bottom: 17px;
+    }
+
+    input {
+      display: block;
+      width: 100%;
+      margin-top: 8px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: var(--bg);
+      color: var(--white);
+      font-size: 14px;
+    }
+
+    input:focus {
+      outline: 1px solid var(--pink);
+    }
+
+    button {
+      width: 100%;
+      padding: 13px;
+      border: 0;
+      border-radius: 4px;
+      background: var(--pink);
+      color: white;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      opacity: 0.85;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    #authMessage {
+      color: var(--silver);
+      font-size: 13px;
+      line-height: 1.5;
+      margin-top: 18px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      font-size: 11px;
+    }
+
+    @media (max-width: 600px) {
+      .page-header {
+        padding: 18px 5%;
+      }
+
+      .login-box {
+        padding: 25px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="page-header">
+    <a class="brand" href="index.html">
+      MAQUETAS
+      <small>COMPAÑÍA DE TEATRO INDEPENDIENTE</small>
+    </a>
+
+    <a class="back-link" href="index.html">← Volver a Maquetas</a>
+  </header>
+
+  <main>
+    <div class="login-box">
+      <div class="eyebrow">ACCESO PRIVADO</div>
+      <h1>Ingreso al equipo.</h1>
+
+      <p class="intro">
+        Ingresá con tu cuenta autorizada para administrar la cartelera.
+      </p>
+
+      <form id="loginForm">
+        <label>
+          EMAIL
+          <input id="loginEmail" type="email"
+            placeholder="Tu email" required>
+        </label>
+
+        <label>
+          CONTRASEÑA
+          <input id="loginPassword" type="password"
+            placeholder="Tu contraseña" required>
+        </label>
+
+        <button id="loginButton" type="submit">
+          INGRESAR
+        </button>
+      </form>
+
+      <p id="authMessage" aria-live="polite"></p>
+    </div>
+  </main>
+
+  <footer>
+    © <span id="year"></span> MAQUETAS · BUENOS AIRES
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script>
+    const SUPABASE_URL = 'https://vcnfqvmbcoowubioqvje.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_0Ta-L11s-yu_6ww2nEDDTA_9lQw89zH';
+
+    const db = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
+
+    document.getElementById('year').textContent =
+      new Date().getFullYear();
+
+    const loginForm = document.getElementById('loginForm');
+    const authMessage = document.getElementById('authMessage');
+    const loginButton = document.getElementById('loginButton');
+
+    loginForm.addEventListener('submit', async e => {
+      e.preventDefault();
+
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPassword').value;
+
+      authMessage.textContent = 'Ingresando...';
+      loginButton.disabled = true;
+
+      const { error } = await db.auth.signInWithPassword({
+        email,
+        password
+      });
+
+      if (error) {
+        authMessage.textContent =
+          'No se pudo iniciar sesión. Revisá tu email y contraseña.';
+
+        console.error(error);
+        loginButton.disabled = false;
+        return;
+      }
+
+      document.getElementById('loginPassword').value = '';
+      authMessage.textContent = '¡Acceso correcto! Redirigiendo...';
+
+      window.location.href = 'index.html';
+    });
+  </script>
+
+</body>
+</html>

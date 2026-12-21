@@ -1,0 +1,325 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recuperar contraseña | Maquetas</title>
+
+  <style>
+    :root {
+      --bg: #100c0f;
+      --pink: #ef1688;
+      --text: #f5edf2;
+      --muted: #b9aeb5;
+      --card: #1c151a;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      padding: 24px 7%;
+      border-bottom: 1px solid #38232f;
+    }
+
+    .brand {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 20px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    main {
+      width: 100%;
+      max-width: 480px;
+      margin: auto;
+      padding: 55px 25px;
+    }
+
+    .eyebrow {
+      color: var(--pink);
+      font-size: 12px;
+      letter-spacing: 3px;
+      font-weight: bold;
+    }
+
+    h1 {
+      font-size: 34px;
+      margin: 12px 0;
+    }
+
+    .intro {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 30px;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid #38232f;
+      padding: 28px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 18px;
+      font-size: 11px;
+      letter-spacing: 1px;
+      font-weight: bold;
+    }
+
+    input {
+      display: block;
+      width: 100%;
+      margin-top: 8px;
+      padding: 13px;
+      background: #100c0f;
+      border: 1px solid #59404e;
+      border-radius: 4px;
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    input:focus {
+      outline: 1px solid var(--pink);
+      border-color: var(--pink);
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      background: var(--pink);
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      opacity: 0.88;
+    }
+
+    .message {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+      margin-top: 18px;
+    }
+
+    .back-link {
+      display: block;
+      text-align: center;
+      margin-top: 22px;
+      color: var(--pink);
+      text-decoration: none;
+      font-size: 13px;
+    }
+
+    footer {
+      border-top: 1px solid #38232f;
+      padding: 22px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <a class="brand" href="index.html">MAQUETAS</a>
+  </header>
+
+  <main>
+    <div class="eyebrow">ACCESO PRIVADO</div>
+    <h1 id="pageTitle">Recuperar contraseña.</h1>
+
+    <p class="intro" id="pageIntro">
+      Ingresá tu email y te enviaremos un enlace para recuperar el acceso.
+    </p>
+
+    <div class="panel">
+
+      <!-- SOLICITAR RECUPERACIÓN -->
+      <form id="recoveryForm">
+        <label>
+          EMAIL
+          <input
+            id="recoveryEmail"
+            type="email"
+            placeholder="Tu email"
+            required
+          >
+        </label>
+
+        <button type="submit">ENVIAR ENLACE</button>
+      </form>
+
+      <!-- CREAR NUEVA CONTRASEÑA -->
+      <form id="newPasswordForm" hidden>
+        <label>
+          NUEVA CONTRASEÑA
+          <input
+            id="newPassword"
+            type="password"
+            placeholder="Nueva contraseña"
+            minlength="8"
+            required
+          >
+        </label>
+
+        <label>
+          REPETIR CONTRASEÑA
+          <input
+            id="confirmPassword"
+            type="password"
+            placeholder="Repetí la contraseña"
+            minlength="8"
+            required
+          >
+        </label>
+
+        <button type="submit">GUARDAR NUEVA CONTRASEÑA</button>
+      </form>
+
+      <p class="message" id="recoveryMessage" aria-live="polite"></p>
+
+      <a class="back-link" href="login.html">
+        VOLVER AL LOGIN
+      </a>
+
+    </div>
+  </main>
+
+  <footer>
+    MAQUETAS · COMPAÑÍA DE TEATRO INDEPENDIENTE
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script>
+    const SUPABASE_URL = 'https://vcnfqvmbcoowubioqvje.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_0Ta-L11s-yu_6ww2nEDDTA_9lQw89zH';
+
+    const db = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
+
+    const recoveryForm = document.getElementById('recoveryForm');
+    const newPasswordForm = document.getElementById('newPasswordForm');
+    const recoveryMessage = document.getElementById('recoveryMessage');
+
+    function showPasswordForm() {
+      recoveryForm.hidden = true;
+      newPasswordForm.hidden = false;
+
+      document.getElementById('pageTitle').textContent =
+        'Nueva contraseña.';
+
+      document.getElementById('pageIntro').textContent =
+        'Ingresá y confirmá tu nueva contraseña.';
+    }
+
+    db.auth.onAuthStateChange((event, session) => {
+      if (event === 'PASSWORD_RECOVERY') {
+        showPasswordForm();
+      }
+    });
+
+    // Permite volver a mostrar el formulario si se recarga la página
+    // mientras la sesión de recuperación sigue activa.
+    db.auth.getSession().then(({ data }) => {
+      if (data.session) {
+        showPasswordForm();
+      }
+    });
+
+    recoveryForm.addEventListener('submit', async e => {
+      e.preventDefault();
+
+      const email = document.getElementById('recoveryEmail').value.trim();
+
+      recoveryMessage.textContent = 'Enviando enlace...';
+
+      const redirectTo =
+        window.location.origin + window.location.pathname;
+
+      const { error } = await db.auth.resetPasswordForEmail(email, {
+        redirectTo
+      });
+
+      if (error) {
+        recoveryMessage.textContent =
+          'No se pudo enviar el correo. Intentá nuevamente.';
+        console.error(error);
+        return;
+      }
+
+      recoveryMessage.textContent =
+        'Si existe una cuenta asociada a ese email, recibirás un correo con las instrucciones para recuperar el acceso.';
+    });
+
+    newPasswordForm.addEventListener('submit', async e => {
+      e.preventDefault();
+
+      const password = document.getElementById('newPassword').value;
+      const confirmation =
+        document.getElementById('confirmPassword').value;
+
+      if (password.length < 8) {
+        recoveryMessage.textContent =
+          'La contraseña debe tener al menos 8 caracteres.';
+        return;
+      }
+
+      if (password !== confirmation) {
+        recoveryMessage.textContent =
+          'Las contraseñas no coinciden.';
+        return;
+      }
+
+      recoveryMessage.textContent = 'Actualizando contraseña...';
+
+      const { error } = await db.auth.updateUser({
+        password
+      });
+
+      if (error) {
+        recoveryMessage.textContent =
+          'No se pudo actualizar la contraseña. Volvé a solicitar el enlace e intentá nuevamente.';
+        console.error(error);
+        return;
+      }
+
+      await db.auth.signOut();
+
+      newPasswordForm.hidden = true;
+
+      recoveryMessage.textContent =
+        '¡Contraseña actualizada correctamente! Ya podés volver al login e ingresar con tu nueva contraseña.';
+    });
+  </script>
+
+</body>
+</html>

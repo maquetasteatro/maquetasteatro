@@ -238,6 +238,93 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:30px 24px;color:
   .gallery-lightbox img { max-width: 100%; max-height: 86vh; }
 }
 
+/* ---------- SECCIONES DE ESPECTÁCULOS ---------- */
+
+.show-section {
+  min-height: 80vh;
+  padding: 100px 8%;
+  scroll-margin-top: 80px;
+}
+
+.show-content {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.show-back {
+  display: inline-block;
+  margin-bottom: 35px;
+  text-decoration: none;
+  color: inherit;
+  opacity: .8;
+  transition: opacity .2s ease;
+}
+
+.show-back:hover {
+  opacity: 1;
+}
+
+.show-section h2 {
+  margin-bottom: 15px;
+}
+
+.show-intro {
+  font-size: 1.2rem;
+  margin-bottom: 25px;
+}
+
+.show-gallery {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin: 45px auto 15px;
+  max-width: 850px;
+}
+
+.show-gallery img {
+  display: block;
+  width: 100%;
+  max-width: 750px;
+  height: 480px;
+  object-fit: contain;
+}
+
+.show-arrow {
+  flex-shrink: 0;
+  cursor: pointer;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 38px;
+  padding: 8px;
+}
+
+.show-caption {
+  text-align: center;
+  opacity: .75;
+  min-height: 24px;
+}
+
+@media (max-width: 760px) {
+  .show-section {
+    padding: 75px 6%;
+  }
+
+  .show-gallery {
+    gap: 5px;
+  }
+
+  .show-gallery img {
+    height: 300px;
+  }
+
+  .show-arrow {
+    font-size: 28px;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -287,6 +374,102 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:30px 24px;color:
 
 </div>
 </section>
+  
+<!-- ============================= -->
+<!-- SECCIONES DE LOS ESPECTÁCULOS -->
+<!-- ============================= -->
+
+<section class="show-section" id="ciclo-gotico">
+  <div class="show-content">
+    <a class="show-back" href="#medios">← Volver a Maquetas</a>
+    <h2>Ciclo gótico</h2>
+    <p class="show-intro">
+      Un encuentro con lo lúgubre, lo misterioso y lo inexplicable.
+    </p>
+    <p>
+      Monólogos que recorren la muerte, los deseos oscuros, la magia negra
+      y aquellos fenómenos que escapan a toda explicación. Una maestra
+      de ceremonias conduce cada encuentro, acompañada por música en vivo.
+    </p>
+
+    <div class="show-gallery" data-gallery="gotico">
+      <button class="show-arrow" type="button" data-prev aria-label="Foto anterior">‹</button>
+      <img data-photo src="assets/ciclo-gotico-01.jpg" alt="Ciclo gótico de Maquetas">
+      <button class="show-arrow" type="button" data-next aria-label="Foto siguiente">›</button>
+    </div>
+    <p class="show-caption" data-caption> </p>
+  </div>
+</section>
+
+
+<section class="show-section" id="ciclo-humor">
+  <div class="show-content">
+    <a class="show-back" href="#medios">← Volver a Maquetas</a>
+    <h2>Ciclo de humor</h2>
+    <p class="show-intro">
+      Una mirada humorística sobre el mundo que nos rodea.
+    </p>
+    <p>
+      Monólogos que exploran temáticas actuales, el absurdo de lo humano
+      y esas experiencias cotidianas en las que todos podemos reconocernos.
+      Un espacio para reírnos de nosotros mismos y de nuestras contradicciones.
+    </p>
+
+    <div class="show-gallery" data-gallery="humor">
+      <button class="show-arrow" type="button" data-prev aria-label="Foto anterior">‹</button>
+      <img data-photo src="assets/ciclo-humor-01.jpg" alt="Ciclo de humor de Maquetas">
+      <button class="show-arrow" type="button" data-next aria-label="Foto siguiente">›</button>
+    </div>
+    <p class="show-caption" data-caption></p>
+  </div>
+</section>
+
+
+<section class="show-section" id="pulsar">
+  <div class="show-content">
+    <a class="show-back" href="#medios">← Volver a Maquetas</a>
+    <h2>Pulsar</h2>
+    <p class="show-intro">
+      Un espectáculo musical que viaja a través de distintas épocas y sonidos.
+    </p>
+    <p>
+      Dos artistas principales y músicos invitados dan vida a un recorrido
+      musical que cambia en cada edición. Cada propuesta reúne canciones
+      de distintas épocas alrededor de una temática particular.
+    </p>
+
+    <div class="show-gallery" data-gallery="pulsar">
+      <button class="show-arrow" type="button" data-prev aria-label="Foto anterior">‹</button>
+      <img data-photo src="assets/pulsar-01.jpg" alt="Pulsar, espectáculo musical de Maquetas">
+      <button class="show-arrow" type="button" data-next aria-label="Foto siguiente">›</button>
+    </div>
+    <p class="show-caption" data-caption></p>
+  </div>
+</section>
+
+
+<section class="show-section" id="mitos-leyendas">
+  <div class="show-content">
+    <a class="show-back" href="#medios">← Volver a Maquetas</a>
+    <h2>Mitos y leyendas</h2>
+    <p class="show-intro">
+      Historias antiguas que siguen resonando en el presente.
+    </p>
+    <p>
+      Escenas inspiradas en mitologías de distintas culturas, desde la Grecia
+      antigua hasta Egipto y otros universos legendarios. Una presentadora
+      guía al público por relatos de dioses, héroes, criaturas y misterios.
+    </p>
+
+    <div class="show-gallery" data-gallery="mitos">
+      <button class="show-arrow" type="button" data-prev aria-label="Foto anterior">‹</button>
+      <img data-photo src="assets/mitos-01.jpg" alt="Mitos y leyendas de Maquetas">
+      <button class="show-arrow" type="button" data-next aria-label="Foto siguiente">›</button>
+    </div>
+    <p class="show-caption" data-caption></p>
+  </div>
+</section>
+
 
 <section class="section" id="cartelera">
   <div class="sectionhead">
@@ -1144,5 +1327,59 @@ loadEdits();
 renderCalendar();
 refreshAuthState();
 loadEvents();
+
+  
+/* ---------- CARRUSELES DE ESPECTÁCULOS ---------- */
+
+const showPhotos = {
+  gotico: [
+    { src: 'assets/ciclo-gotico-01.jpg', caption: 'Ciclo gótico' },
+    { src: 'assets/ciclo-gotico-02.jpg', caption: 'Ciclo gótico' }
+  ],
+
+  humor: [
+    { src: 'assets/ciclo-humor-01.jpg', caption: 'Ciclo de humor' },
+    { src: 'assets/ciclo-humor-02.jpg', caption: 'Ciclo de humor' }
+  ],
+
+  pulsar: [
+    { src: 'assets/pulsar-01.jpg', caption: 'Pulsar' },
+    { src: 'assets/pulsar-02.jpg', caption: 'Pulsar' }
+  ],
+
+  mitos: [
+    { src: 'assets/mitos-01.jpg', caption: 'Mitos y leyendas' },
+    { src: 'assets/mitos-02.jpg', caption: 'Mitos y leyendas' }
+  ]
+};
+
+document.querySelectorAll('[data-gallery]').forEach(gallery => {
+  const name = gallery.dataset.gallery;
+  const photos = showPhotos[name];
+
+  if (!photos || photos.length === 0) return;
+
+  const image = gallery.querySelector('[data-photo]');
+  const caption = gallery.parentElement.querySelector('[data-caption]');
+  let current = 0;
+
+  function showPhoto(index) {
+    current = (index + photos.length) % photos.length;
+    image.src = photos[current].src;
+    image.alt = photos[current].caption;
+    caption.textContent = photos[current].caption;
+  }
+
+  gallery.querySelector('[data-prev]').addEventListener('click', () => {
+    showPhoto(current - 1);
+  });
+
+  gallery.querySelector('[data-next]').addEventListener('click', () => {
+    showPhoto(current + 1);
+  });
+
+  showPhoto(0);
+});
+
 </script>
 </body></html>

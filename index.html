@@ -358,7 +358,7 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:30px 24px;color:
       <a href="equipo.html">EQUIPO</a>
     </nav>
 
-    <a href="login.html" class="login-link">LOG IN</a>
+    <a href="login.html" class="login-link" id="loginLink">LOG IN</a>
   </div>
 </header>
 <div class="editbar" id="editbar"><div class="editinner"><span>✎ MODO EDICIÓN ACTIVADO — hacé clic sobre los textos para modificarlos. Los cambios se guardan en este navegador.</span><div><button class="btn small ghost" id="resetBtn">Restablecer textos</button><button class="btn small" id="doneBtn">Salir de edición</button></div></div></div>
@@ -855,6 +855,11 @@ async function refreshAuthState(sessionOverride) {
   }
 
   currentUser = session?.user || null;
+  const loginLink = document.getElementById('loginLink');
+
+if (loginLink) {
+  loginLink.style.display = currentUser ? 'none' : 'inline-block';
+}
   currentProfile = null;
   canEditEvents = false;
 

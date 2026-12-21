@@ -432,7 +432,7 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:30px 24px;color:
   <div class="scene-view">
     <img
       id="sceneImage"
-      src="assets/en-escena-01.webp"
+      src="assets/en-escena-01.webp.png"
       alt="Fotografía de Maquetas en escena"
       loading="eager"
     >
@@ -943,8 +943,8 @@ const eventForm = document.getElementById('eventForm');
   return `${day}/${month}/${year}`;
 }
 
-function fechaAISO(fecha) {
-  const partes = fecha.split('/');
+function fechaAISO(valor) {
+  const partes = valor.split('/');
   if (partes.length !== 3) return null;
 
   const [day, month, year] = partes;
@@ -953,12 +953,16 @@ function fechaAISO(fecha) {
       !/^\d{2}$/.test(month) ||
       !/^\d{4}$/.test(year)) return null;
 
-  const fecha = new Date(Number(year), Number(month) - 1, Number(day));
+  const fechaValidacion = new Date(
+    Number(year),
+    Number(month) - 1,
+    Number(day)
+  );
 
   if (
-    fecha.getFullYear() !== Number(year) ||
-    fecha.getMonth() !== Number(month) - 1 ||
-    fecha.getDate() !== Number(day)
+    fechaValidacion.getFullYear() !== Number(year) ||
+    fechaValidacion.getMonth() !== Number(month) - 1 ||
+    fechaValidacion.getDate() !== Number(day)
   ) return null;
 
   return `${year}-${month}-${day}`;

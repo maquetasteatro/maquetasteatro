@@ -7,135 +7,166 @@
   <title>Ciclo humor | Maquetas</title>
 
   <style>
-    * {
-      box-sizing: border-box;
-    }
 
-    body {
-      margin: 0;
-      background: #090909;
-      color: #f4f0f2;
-      font-family: Arial, sans-serif;
-    }
+* {
+  box-sizing: border-box;
+}
 
-    a {
-      color: inherit;
-    }
+:root {
+  --bg: #100c0f;
+  --panel: #1b1217;
+  --panel2: #261820;
+  --wine: #651c32;
+  --red: #9e294d;
+  --pink: #ef1688;
+  --silver: #c5bec2;
+  --muted: #a99da3;
+  --line: #49303a;
+  --white: #f5eff2;
+}
 
-    .page-header {
-      padding: 28px 7%;
-      border-bottom: 1px solid #292329;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--white);
+  font-family: Arial, Helvetica, sans-serif;
+}
 
-    .brand {
-      color: #e52b91;
-      font-size: 25px;
-      font-weight: 800;
-      letter-spacing: 5px;
-      text-decoration: none;
-    }
+a {
+  color: inherit;
+}
 
-    .back-link {
-      color: #e52b91;
-      text-decoration: none;
-      font-size: 14px;
-    }
+.page-header {
+  padding: 22px 7%;
+  border-bottom: 1px solid var(--line);
+  background: rgba(16, 12, 15, .94);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
 
-    .show-content {
-      width: min(900px, 88%);
-      margin: 65px auto 100px;
-    }
+.brand {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
 
-    h1 {
-      font-size: clamp(36px, 6vw, 64px);
-      margin: 0 0 20px;
-    }
+.brand img {
+  display: block;
+  width: auto;
+  height: 58px;
+  object-fit: contain;
+}
 
-    .intro {
-      font-size: 20px;
-      line-height: 1.6;
-      color: #e52b91;
-      margin-bottom: 25px;
-    }
+.back-link {
+  color: var(--silver);
+  text-decoration: none;
+  font-size: 14px;
+  transition: color .2s ease;
+}
 
-    .description {
-      font-size: 16px;
-      line-height: 1.8;
-      color: #d0cbd0;
-      max-width: 750px;
-    }
+.back-link:hover {
+  color: var(--pink);
+}
 
-    .gallery {
-      position: relative;
-      margin-top: 50px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+.show-content {
+  width: min(900px, 88%);
+  margin: 65px auto 100px;
+}
 
-    .gallery img {
-      width: 100%;
-      height: min(65vh, 600px);
-      object-fit: contain;
-      display: block;
-    }
+h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(36px, 6vw, 64px);
+  font-weight: normal;
+  color: var(--white);
+  margin: 0 0 20px;
+}
 
-    .gallery button {
-      border: 0;
-      background: transparent;
-      color: #e52b91;
-      font-size: 42px;
-      cursor: pointer;
-      padding: 8px;
-    }
+.intro {
+  font-family: Georgia, serif;
+  font-size: 20px;
+  line-height: 1.6;
+  color: var(--pink);
+  margin-bottom: 25px;
+}
 
-    .caption {
-      text-align: center;
-      color: #aaa;
-      font-size: 13px;
-      min-height: 22px;
-      margin-top: 15px;
-    }
+.description {
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--silver);
+  max-width: 750px;
+}
 
-    footer {
-      text-align: center;
-      padding: 30px;
-      color: #777;
-      border-top: 1px solid #292329;
-      font-size: 12px;
-    }
+.gallery {
+  position: relative;
+  margin-top: 50px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
 
-    @media (max-width: 600px) {
-      .page-header {
-        padding: 22px 5%;
-      }
+.gallery img {
+  width: 100%;
+  height: min(65vh, 600px);
+  object-fit: contain;
+  display: block;
+}
 
-      .brand {
-        font-size: 19px;
-      }
+.gallery button {
+  border: 0;
+  background: transparent;
+  color: var(--pink);
+  font-size: 42px;
+  cursor: pointer;
+  padding: 8px;
+}
 
-      .gallery {
-        gap: 3px;
-      }
+.caption {
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  min-height: 22px;
+  margin-top: 15px;
+}
 
-      .gallery img {
-        height: 40vh;
-      }
+footer {
+  text-align: center;
+  padding: 30px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+}
 
-      .gallery button {
-        font-size: 30px;
-      }
-    }
+@media (max-width: 600px) {
+  .page-header {
+    padding: 18px 5%;
+  }
+
+  .brand img {
+    height: 44px;
+  }
+
+  .gallery {
+    gap: 3px;
+  }
+
+  .gallery img {
+    height: 40vh;
+  }
+
+  .gallery button {
+    font-size: 30px;
+  }
+}
+
   </style>
 </head>
 
 <body>
 
   <header class="page-header">
-    <a class="brand" href="index.html">MAQUETAS</a>
+    <a class="brand" href="index.html"> <img src="data:image/webp;base64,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" alt="Maquetas">
+  </a>
     <a class="back-link" href="index.html">← Volver a Maquetas</a>
   </header>
 

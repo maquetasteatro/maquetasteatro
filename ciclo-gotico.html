@@ -1,0 +1,202 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ciclo gótico | Maquetas</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #090909;
+      color: #f4f0f2;
+      font-family: Arial, sans-serif;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .page-header {
+      padding: 28px 7%;
+      border-bottom: 1px solid #292329;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      color: #e52b91;
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: 5px;
+      text-decoration: none;
+    }
+
+    .back-link {
+      color: #e52b91;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .show-content {
+      width: min(900px, 88%);
+      margin: 65px auto 100px;
+    }
+
+    h1 {
+      font-size: clamp(36px, 6vw, 64px);
+      margin: 0 0 20px;
+    }
+
+    .intro {
+      font-size: 20px;
+      line-height: 1.6;
+      color: #e52b91;
+      margin-bottom: 25px;
+    }
+
+    .description {
+      font-size: 16px;
+      line-height: 1.8;
+      color: #d0cbd0;
+      max-width: 750px;
+    }
+
+    .gallery {
+      position: relative;
+      margin-top: 50px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: min(65vh, 600px);
+      object-fit: contain;
+      display: block;
+    }
+
+    .gallery button {
+      border: 0;
+      background: transparent;
+      color: #e52b91;
+      font-size: 42px;
+      cursor: pointer;
+      padding: 8px;
+    }
+
+    .caption {
+      text-align: center;
+      color: #aaa;
+      font-size: 13px;
+      min-height: 22px;
+      margin-top: 15px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: #777;
+      border-top: 1px solid #292329;
+      font-size: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .page-header {
+        padding: 22px 5%;
+      }
+
+      .brand {
+        font-size: 19px;
+      }
+
+      .gallery {
+        gap: 3px;
+      }
+
+      .gallery img {
+        height: 40vh;
+      }
+
+      .gallery button {
+        font-size: 30px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="page-header">
+    <a class="brand" href="index.html">MAQUETAS</a>
+    <a class="back-link" href="index.html">← Volver a Maquetas</a>
+  </header>
+
+  <main class="show-content">
+    <h1>Ciclo gótico</h1>
+
+    <p class="intro">
+      Un encuentro con lo lúgubre, lo misterioso y lo inexplicable.
+    </p>
+
+    <p class="description">
+      Monólogos que recorren la muerte, los deseos oscuros, la magia negra
+      y aquellos fenómenos que escapan a toda explicación. Una maestra
+      de ceremonias conduce cada encuentro, acompañada por música en vivo.
+    </p>
+
+    <div class="gallery">
+      <button id="prev" aria-label="Foto anterior">‹</button>
+      <img id="showPhoto" src="assets/ciclo-gotico-01.jpg"
+           alt="Ciclo gótico de Maquetas">
+      <button id="next" aria-label="Foto siguiente">›</button>
+    </div>
+
+    <p class="caption" id="caption">Ciclo gótico</p>
+  </main>
+
+  <footer>
+    MAQUETAS · Teatro
+  </footer>
+
+  <script>
+    const photos = [
+      {
+        src: 'assets/ciclo-gotico-01.jpg',
+        caption: 'Ciclo gótico'
+      },
+      {
+        src: 'assets/ciclo-gotico-02.jpg',
+        caption: 'Ciclo gótico'
+      }
+    ];
+
+    let current = 0;
+
+    const image = document.getElementById('showPhoto');
+    const caption = document.getElementById('caption');
+
+    function showPhoto(index) {
+      current = (index + photos.length) % photos.length;
+      image.src = photos[current].src;
+      caption.textContent = photos[current].caption;
+    }
+
+    document.getElementById('prev').addEventListener('click', () => {
+      showPhoto(current - 1);
+    });
+
+    document.getElementById('next').addEventListener('click', () => {
+      showPhoto(current + 1);
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Equipo | Maquetas</title>
+
+  <style>
+    :root {
+      --bg: #100c0f;
+      --pink: #ef1688;
+      --text: #f5edf2;
+      --muted: #b9aeb5;
+      --card: #1c151a;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    header {
+      padding: 24px 7%;
+      border-bottom: 1px solid #38232f;
+    }
+
+    .navwrap {
+      max-width: 1100px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .brand {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 20px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    .back-link {
+      color: var(--pink);
+      text-decoration: none;
+      font-size: 13px;
+      letter-spacing: 1px;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: auto;
+      padding: 75px 7%;
+    }
+
+    .eyebrow {
+      color: var(--pink);
+      font-size: 12px;
+      letter-spacing: 3px;
+      font-weight: bold;
+    }
+
+    h1 {
+      font-size: clamp(38px, 7vw, 64px);
+      line-height: 1.1;
+      margin: 12px 0;
+    }
+
+    .intro {
+      color: var(--muted);
+      max-width: 600px;
+      margin-bottom: 55px;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .person {
+      background: var(--card);
+      border: 1px solid #38232f;
+      padding: 28px;
+      min-height: 230px;
+    }
+
+    .person-role {
+      color: var(--pink);
+      font-size: 11px;
+      letter-spacing: 2px;
+      font-weight: bold;
+      margin-bottom: 18px;
+    }
+
+    .person h2 {
+      font-size: 24px;
+      margin: 0 0 10px;
+    }
+
+    .person p {
+      color: var(--muted);
+      margin: 0;
+    }
+
+    footer {
+      border-top: 1px solid #38232f;
+      padding: 25px 7%;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    @media (max-width: 700px) {
+      .team-grid {
+        grid-template-columns: 1fr;
+      }
+
+      main {
+        padding-top: 50px;
+      }
+    }
+    .brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.brand img {
+  width: 55px;
+  height: auto;
+  display: block;
+}
+
+.brand span {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand strong {
+  font-size: 20px;
+  letter-spacing: 2px;
+}
+
+.brand small {
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: var(--muted);
+}
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="navwrap">
+      <a class="brand" href="#inicio"><img src="data:image/webp;base64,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" alt="Logo Maquetas"><span><strong>MAQUETAS</strong><small>COMPAÑÍA DE TEATRO INDEPENDIENTE</small></span></a>
+      <a class="back-link" href="index.html">← VOLVER AL INICIO</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="eyebrow">COMPAÑÍA DE TEATRO INDEPENDIENTE</div>
+    <h1>Nuestro equipo.</h1>
+
+    <p class="intro">
+      Detrás de cada obra hay personas, ideas y miradas que se encuentran
+      para dar vida al teatro.
+    </p>
+
+    <section class="team-grid">
+
+      <article class="person">
+        <div class="person-role">DRAMATURGIA</div>
+        <h2>Sebastián Zaus</h2>
+        <p>Escritor y músico.</p>
+      </article>
+
+      <article class="person">
+        <div class="person-role">DIRECCIÓN</div>
+        <h2>Micaela Demichuk</h2>
+      </article>
+
+      <article class="person">
+        <div class="person-role">DIRECCIÓN Y MÚSICA</div>
+        <h2>Fiona Luján</h2>
+      </article>
+
+    </section>
+  </main>
+
+  <footer>
+    MAQUETAS · COMPAÑÍA DE TEATRO INDEPENDIENTE
+  </footer>
+
+</body>
+</html>

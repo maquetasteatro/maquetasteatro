@@ -166,7 +166,20 @@
       .login-box {
         padding: 25px;
       }
-    }
+    }.forgot-password {
+  text-align: center;
+  margin-top: 18px;
+  font-size: 13px;
+}
+
+.forgot-password a {
+  color: var(--pink);
+  text-decoration: none;
+}
+
+.forgot-password a:hover {
+  text-decoration: underline;
+}
   </style>
 </head>
 
@@ -191,23 +204,28 @@
       </p>
 
       <form id="loginForm">
-        <label>
-          EMAIL
-          <input id="loginEmail" type="email"
-            placeholder="Tu email" required>
-        </label>
+  <label>
+    EMAIL
+    <input id="loginEmail" type="email"
+      placeholder="Tu email" required>
+  </label>
 
-        <label>
-          CONTRASEÑA
-          <input id="loginPassword" type="password"
-            placeholder="Tu contraseña" required>
-        </label>
+  <label>
+    CONTRASEÑA
+    <input id="loginPassword" type="password"
+      placeholder="Tu contraseña" required>
+  </label>
 
-        <button id="loginButton" type="submit">
-          INGRESAR
-        </button>
-      </form>
+  <button id="loginButton" type="submit">
+    INGRESAR
+  </button>
 
+  <p class="forgot-password">
+    <a href="recuperar-contrasena.html">
+      ¿Olvidaste tu contraseña?
+    </a>
+  </p>
+</form>
       <p id="authMessage" aria-live="polite"></p>
     </div>
   </main>
